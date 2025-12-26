@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:utext="${topic.title}">Title</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/style.css}" />
+</head>
+<body>
+<div class="container">
+    <a th:href="@{/messages}">返回列表</a>
+
+    <div class="message">
+        <div class="message-header">
+            <h2 th:text="${topic.title}">Title</h2>
+            <p>作者: <span th:text="${topic.sender}">Sender</span> | 发布时间: <span th:text="${topic.datetime}">Time</span></p>
+        </div>
+        <div class="message-content">
+            <p th:text="${topic.content}">Content</p>
+        </div>
+    </div>
+
+    <h3>回复</h3>
+    <div th:each="reply : ${replies}" class="reply">
+        <div class="reply-header">
+            <p>作者: <span th:text="${reply.sender}">Sender</span> | 发布时间: <span th:text="${reply.datetime}">Time</span></p>
+        </div>
+        <div class="reply-content">
+            <p th:text="${reply.content}">Content</p>
+        </div>
+    </div>
+
+    <div th:if="${session.user != null}" class="reply-form">
+        <h3>发表回复</h3>
+        <form th:action="@{/messages}" method="post">
+            <input type="hidden" name="replyId" th:value="${topic.id}">
+            <input type="hidden" name="title" th:value="'Re: ' + ${topic.title}">
+            内容: <textarea name="content" rows="5"></textarea><br>
+            <input type="submit" value="回复">
+        </form>
+    </div>
+
+    <div th:if="${session.user == null}">
+        <p><a th:href="@{/login}">登录</a>后才能回复。</p>
+    </div>
+</div>
+</body>
+</html>

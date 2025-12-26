@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>讨论区</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/style.css}" />
+</head>
+<body>
+<div class="container">
+    <h2>讨论区</h2>
+
+    <div th:if="${session.user != null}">
+        <p>欢迎, <span th:text="${session.user.username}">User</span>! <a th:href="@{/logout}" class="logout">退出登录</a></p>
+    </div>
+
+    <table>
+        <tr>
+            <th>标题</th>
+            <th>作者</th>
+            <th>发布时间</th>
+        </tr>
+        <tr th:each="thread : ${threads}">
+            <td><a th:href="@{/messages/{id}(id=${thread.id})}" th:utext="${thread.title}">Title</a></td>
+            <td th:text="${thread.sender}">Sender</td>
+            <td th:text="${thread.datetime}">Time</td>
+        </tr>
+    </table>
+
+    <div th:if="${session.user != null}" class="new-thread-form">
+        <h3>发起新讨论</h3>
+        <form th:action="@{/messages}" method="post">
+            <input type="hidden" name="replyId" value="0">
+            标题: <input type="text" name="title"><br>
+            内容: <textarea name="content"></textarea><br>
+            <input type="submit" value="发布">
+        </form>
+    </div>
+
+    <div th:if="${session.user == null}">
+        <p><a th:href="@{/login}">登录</a>后才能发起讨论。</p>
+    </div>
+</div>
+</body>
+</html>

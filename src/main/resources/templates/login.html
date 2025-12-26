@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>登录</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/style.css}" />
+</head>
+<body>
+<div class="container">
+    <h2>用户登录</h2>
+    <p class="error" th:text="${error}"></p>
+    <form th:action="@{/login}" method="post">
+        用户名: <input type="text" name="username" required><br>
+        密码: <input type="password" name="password" required><br>
+        验证码: <input type="text" name="captcha" required> <img th:src="@{/captcha}" alt="验证码图片" onclick="this.src='/captcha?t='+new Date().getTime()"><br>
+        <input type="submit" value="登录">
+    </form>
+</div>
+</body>
+</html>
